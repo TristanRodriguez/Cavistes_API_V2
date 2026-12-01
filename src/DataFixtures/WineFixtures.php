@@ -18,17 +18,17 @@ class WineFixtures extends Fixture
 
         $data = [
             [
-                "name" => $faker->,
-                "year" => $faker->,
-                "grapes" => $faker->,
-                "country" => $faker->,
-                "region" => $faker->,
-                "description" => $faker->,
-                "picture" => $faker->,
-                "price" => $faker->,
-                "capacity" => $faker->,
-                "color" => $faker->,
-                "extra" => $faker->,
+                "name" => $faker->firstName,
+                "year" => $faker->year,
+                "grapes" => $faker->firstName,
+                "country" => $faker->country,
+                "region" => $faker->firstName,
+                "description" => $faker->text,
+                "picture" => $faker->firstName,
+                "price" => $faker->number_format,
+                "capacity" => $faker->number_format,
+                "color" => $faker->firstName,
+                "extra" => $faker->firstName,
             ]
         ];
 
@@ -45,10 +45,10 @@ class WineFixtures extends Fixture
             $wine->setCapacity($row['capacity']);
             $wine->setColor($row['color']);
             $wine->setExtra($row['extra']);
+
+            $manager->persist($wine);
         }
-        
-        // $product = new Product();
-        // $manager->persist($product);
+
 
         $manager->flush();
     }
